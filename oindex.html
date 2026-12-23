@@ -1,0 +1,1350 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EPU Student Portal - Personal Planner</title>
+
+<style>
+:root {
+  --primary:#1769aa;
+  --dark:#124d80;
+  --bg:#f3f6fa;
+  --border:#e5eaf0;
+  --text:#263445;
+  --muted:#7c8b9c;
+  --white:#fff;
+  --green:#159b70;
+  --red:#dc5555;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.topbar{
+  height:65px;
+  background:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 28px;
+  border-bottom:1px solid var(--border);
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-weight:bold;
+  color:var(--primary);
+  font-size:19px;
+}
+.brand-icon{
+  background:var(--primary);
+  color:white;
+  width:38px;height:38px;
+  display:grid;place-items:center;
+  border-radius:9px;
+}
+.top-right{display:flex;align-items:center;gap:15px}
+.avatar{
+  width:37px;height:37px;
+  border-radius:50%;
+  background:#dcecff;
+  color:var(--primary);
+  display:grid;place-items:center;
+  font-weight:bold;
+}
+.layout{display:flex;min-height:calc(100vh - 65px)}
+.sidebar{
+  width:245px;
+  background:#fff;
+  border-right:1px solid var(--border);
+  padding:22px 15px;
+  flex-shrink:0;
+}
+.side-title{
+  font-size:11px;
+  font-weight:bold;
+  color:#a0aaba;
+  margin:20px 12px 10px;
+}
+.nav{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:13px;
+  border-radius:7px;
+  color:#596b7e;
+  cursor:pointer;
+  margin-bottom:4px;
+  font-size:14px;
+}
+.nav:hover,.nav.active{
+  background:#eaf3fc;
+  color:var(--primary);
+  font-weight:bold;
+}
+.main{
+  flex:1;
+  padding:27px;
+  min-width:0;
+  max-width:1600px;
+}
+.page{display:none}
+.page.active{display:block}
+.page-heading{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+  margin-bottom:22px;
+}
+h1{font-size:24px;margin:0 0 8px}
+h2{font-size:18px;margin:0}
+h3{font-size:15px;margin:0}
+.sub{font-size:13px;color:var(--muted)}
+.card{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:20px;
+  margin-bottom:18px;
+}
+.card-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin-bottom:18px;
+}
+.stats{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:16px;
+  margin-bottom:18px;
+}
+.stat{
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:20px;
+}
+.stat-label{color:var(--muted);font-size:13px}
+.stat-number{
+  font-size:27px;
+  font-weight:bold;
+  color:var(--primary);
+  margin:12px 0 5px;
+}
+.stat-icon{font-size:22px}
+.grid-2{
+  display:grid;
+  grid-template-columns:1.5fr 1fr;
+  gap:18px;
+}
+.btn{
+  border:0;
+  border-radius:6px;
+  padding:10px 15px;
+  font-size:13px;
+  font-weight:bold;
+}
+.btn-primary{background:var(--primary);color:white}
+.btn-primary:hover{background:var(--dark)}
+.btn-light{background:#eaf3fc;color:var(--primary)}
+.btn-danger{background:#fff0f0;color:var(--red)}
+.btn-success{background:#e5f7ef;color:var(--green)}
+.btn-small{padding:7px 10px;font-size:12px}
+input,select,textarea{
+  width:100%;
+  border:1px solid #dce3eb;
+  border-radius:6px;
+  padding:11px;
+  background:white;
+  color:var(--text);
+  outline:none;
+}
+input:focus,select:focus,textarea:focus{
+  border-color:var(--primary);
+}
+label{
+  font-size:13px;
+  font-weight:bold;
+  display:block;
+  margin-bottom:7px;
+}
+.field{margin-bottom:15px}
+.form-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+}
+.table-wrap{overflow-x:auto}
+table{
+  width:100%;
+  border-collapse:collapse;
+  min-width:550px;
+}
+th,td{
+  padding:13px 12px;
+  text-align:left;
+  border-bottom:1px solid var(--border);
+  font-size:13px;
+}
+th{background:#f7f9fc;color:#68798b}
+.tag{
+  display:inline-block;
+  padding:5px 9px;
+  border-radius:20px;
+  font-size:11px;
+  background:#eaf3fc;
+  color:var(--primary);
+}
+.tag.green{background:#e5f7ef;color:var(--green)}
+.tag.orange{background:#fff2df;color:#c27c17}
+.tag.red{background:#fff0f0;color:var(--red)}
+.task-row{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:14px 0;
+  border-bottom:1px solid var(--border);
+}
+.task-row:last-child{border-bottom:0}
+.task-content{flex:1;min-width:0}
+.task-content h4{font-size:14px;margin:0 0 6px}
+.task-content p{font-size:12px;color:var(--muted);margin:0}
+.task-done{text-decoration:line-through;opacity:.45}
+.progress{
+  height:9px;
+  background:#edf0f5;
+  border-radius:20px;
+  overflow:hidden;
+  margin-top:12px;
+}
+.progress div{
+  height:100%;
+  background:var(--green);
+  transition:width .3s;
+}
+.schedule-row{
+  display:flex;
+  gap:15px;
+  padding:14px 0;
+  border-bottom:1px solid var(--border);
+}
+.schedule-time{
+  width:105px;
+  flex-shrink:0;
+  color:var(--primary);
+  font-size:13px;
+  font-weight:bold;
+}
+.schedule-content{
+  border-left:3px solid #5b9cdd;
+  padding-left:13px;
+  flex:1;
+}
+.schedule-content h4{margin:0 0 6px;font-size:14px}
+.schedule-content p{margin:0;color:var(--muted);font-size:12px}
+.empty{
+  text-align:center;
+  padding:30px 10px;
+  color:var(--muted);
+  font-size:13px;
+}
+.week-grid{
+  display:grid;
+  grid-template-columns:repeat(7,minmax(110px,1fr));
+  gap:8px;
+  overflow-x:auto;
+  padding-bottom:8px;
+}
+.day-column{
+  background:#f7f9fc;
+  border:1px solid var(--border);
+  border-radius:8px;
+  min-height:210px;
+  padding:10px;
+}
+.day-name{
+  text-align:center;
+  font-weight:bold;
+  font-size:12px;
+  margin-bottom:12px;
+}
+.day-event{
+  background:#e5f0ff;
+  border-left:3px solid var(--primary);
+  border-radius:5px;
+  padding:8px;
+  font-size:11px;
+  margin-bottom:7px;
+  overflow-wrap:anywhere;
+}
+.day-event strong{display:block;margin-bottom:5px}
+.day-event small{color:#607a99}
+.notice{
+  padding:13px;
+  background:#f1f7ff;
+  border-left:3px solid var(--primary);
+  border-radius:5px;
+  font-size:13px;
+  margin-bottom:10px;
+}
+.footer{
+  text-align:center;
+  padding:25px;
+  font-size:12px;
+  color:#9ba6b4;
+}
+.modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:#15263c80;
+  z-index:30;
+  justify-content:center;
+  align-items:center;
+  padding:15px;
+}
+.modal.show{display:flex}
+.modal-box{
+  width:100%;
+  max-width:550px;
+  max-height:90vh;
+  overflow:auto;
+  background:white;
+  border-radius:12px;
+  padding:23px;
+}
+.modal-head{
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:20px;
+}
+.close{
+  background:none;border:0;font-size:23px;color:#788;
+}
+.actions{display:flex;gap:7px;flex-wrap:wrap}
+@media(max-width:1050px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .grid-2{grid-template-columns:1fr}
+}
+@media(max-width:700px){
+  .layout{flex-direction:column}
+  .sidebar{
+    width:100%;
+    display:flex;
+    overflow-x:auto;
+    padding:8px;
+    border-bottom:1px solid var(--border);
+  }
+  .side-title{display:none}
+  .nav{white-space:nowrap;margin:0;padding:12px}
+  .main{padding:15px}
+  .topbar{padding:0 13px}
+  .form-grid{grid-template-columns:1fr}
+  .stats{gap:9px}
+  .stat{padding:13px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-icon">E</div>
+    <div>EPU <span style="color:#52677c">STUDENT</span></div>
+  </div>
+  <div class="top-right">
+    <span class="sub" id="clock"></span>
+    <div class="avatar" id="avatar">S</div>
+  </div>
+</header>
+
+<div class="layout">
+
+<aside class="sidebar">
+  <div class="side-title">MENU CHÍNH</div>
+  <div class="nav active" data-page="home">🏠 Tổng quan</div>
+  <div class="nav" data-page="timetable">📅 Thời khóa biểu</div>
+  <div class="nav" data-page="schedule">🗓 Lịch trình cá nhân</div>
+  <div class="nav" data-page="tasks">📋 Công việc</div>
+  <div class="nav" data-page="goals">🎯 Mục tiêu cá nhân</div>
+
+  <div class="side-title">CÁ NHÂN</div>
+  <div class="nav" data-page="profile">👤 Hồ sơ sinh viên</div>
+  <div class="nav" data-page="settings">⚙️ Cài đặt dữ liệu</div>
+</aside>
+
+<main class="main">
+
+<!-- HOME -->
+<section class="page active" id="home">
+  <div class="page-heading">
+    <div>
+      <h1>Tổng quan sinh viên</h1>
+      <div class="sub" id="todayText"></div>
+    </div>
+    <button class="btn btn-primary" onclick="openEvent()">+ Thêm lịch trình</button>
+  </div>
+
+  <div class="card">
+    <h3>Xin chào, <span id="welcome">Sinh viên</span>!</h3>
+    <p class="sub" style="margin-top:9px">
+      Chúc bạn có một ngày học tập và làm việc hiệu quả.
+    </p>
+    <div style="margin-top:15px;display:flex;gap:10px;flex-wrap:wrap">
+      <span class="tag" id="studentCode">MSSV: Chưa cập nhật</span>
+      <span class="tag" id="studentMajor">Ngành học: Chưa cập nhật</span>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-icon">📅</div>
+      <div class="stat-label">Hoạt động hôm nay</div>
+      <div class="stat-number" id="sEvents">0</div>
+      <div class="sub">Lịch trình trong ngày</div>
+    </div>
+    <div class="stat">
+      <div class="stat-icon">📋</div>
+      <div class="stat-label">Công việc cần làm</div>
+      <div class="stat-number" id="sTasks">0</div>
+      <div class="sub">Chưa hoàn thành</div>
+    </div>
+    <div class="stat">
+      <div class="stat-icon">✅</div>
+      <div class="stat-label">Đã hoàn thành</div>
+      <div class="stat-number" id="sDone">0</div>
+      <div class="sub">Công việc đã xong</div>
+    </div>
+    <div class="stat">
+      <div class="stat-icon">🎯</div>
+      <div class="stat-label">Mục tiêu đạt được</div>
+      <div class="stat-number" id="sGoals">0%</div>
+      <div class="sub">Tiến độ mục tiêu</div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-head">
+        <h3>Lịch trình hôm nay</h3>
+        <button class="btn btn-light btn-small" onclick="go('schedule')">Xem tất cả</button>
+      </div>
+      <div id="todayEvents"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h3>Công việc cần ưu tiên</h3>
+        <button class="btn btn-light btn-small" onclick="go('tasks')">Quản lý</button>
+      </div>
+      <div id="priorityTasks"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Tiến độ công việc hôm nay</h3>
+    <div class="progress"><div id="dailyProgress"></div></div>
+    <p class="sub" id="progressText" style="margin-top:10px">0% hoàn thành</p>
+  </div>
+</section>
+
+<!-- TIMETABLE -->
+<section class="page" id="timetable">
+  <div class="page-heading">
+    <div>
+      <h1>Thời khóa biểu tuần</h1>
+      <p class="sub">Theo dõi lịch học và hoạt động trong tuần</p>
+    </div>
+    <button class="btn btn-primary" onclick="openEvent()">+ Thêm hoạt động</button>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <button class="btn btn-light" onclick="changeWeek(-7)">← Tuần trước</button>
+      <h3 id="weekLabel"></h3>
+      <button class="btn btn-light" onclick="changeWeek(7)">Tuần sau →</button>
+    </div>
+    <div class="week-grid" id="weekGrid"></div>
+  </div>
+</section>
+
+<!-- SCHEDULE -->
+<section class="page" id="schedule">
+  <div class="page-heading">
+    <div>
+      <h1>Lịch trình cá nhân</h1>
+      <p class="sub">Quản lý thời gian biểu hằng ngày</p>
+    </div>
+    <button class="btn btn-primary" onclick="openEvent()">+ Tạo lịch trình</button>
+  </div>
+
+  <div class="card">
+    <div class="form-grid">
+      <div class="field">
+        <label>Chọn ngày</label>
+        <input type="date" id="eventFilter">
+      </div>
+      <div class="field">
+        <label>Tìm kiếm hoạt động</label>
+        <input id="eventSearch" placeholder="Nhập tên hoạt động...">
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <h3>Danh sách lịch trình</h3>
+      <span class="tag" id="eventCount">0 hoạt động</span>
+    </div>
+    <div id="eventList"></div>
+  </div>
+</section>
+
+<!-- TASKS -->
+<section class="page" id="tasks">
+  <div class="page-heading">
+    <div>
+      <h1>Quản lý công việc</h1>
+      <p class="sub">Theo dõi bài tập và những việc cần hoàn thành</p>
+    </div>
+    <button class="btn btn-primary" onclick="openTask()">+ Thêm công việc</button>
+  </div>
+
+  <div class="card">
+    <div class="form-grid">
+      <div>
+        <label>Tìm kiếm</label>
+        <input id="taskSearch" placeholder="Tên công việc...">
+      </div>
+      <div>
+        <label>Trạng thái</label>
+        <select id="taskFilter">
+          <option value="all">Tất cả</option>
+          <option value="pending">Chưa hoàn thành</option>
+          <option value="done">Đã hoàn thành</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <h3>Danh sách công việc</h3>
+      <span class="tag" id="taskCount">0 công việc</span>
+    </div>
+    <div id="taskList"></div>
+  </div>
+</section>
+
+<!-- GOALS -->
+<section class="page" id="goals">
+  <div class="page-heading">
+    <div>
+      <h1>Mục tiêu cá nhân</h1>
+      <p class="sub">Thiết lập và theo dõi mục tiêu của bạn</p>
+    </div>
+    <button class="btn btn-primary" onclick="openGoal()">+ Thêm mục tiêu</button>
+  </div>
+  <div class="card">
+    <div class="card-head"><h3>Mục tiêu đang thực hiện</h3></div>
+    <div id="goalList"></div>
+  </div>
+</section>
+
+<!-- PROFILE -->
+<section class="page" id="profile">
+  <div class="page-heading">
+    <div>
+      <h1>Hồ sơ sinh viên</h1>
+      <p class="sub">Thông tin cá nhân và học tập</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div style="display:flex;align-items:center;gap:15px;margin-bottom:25px">
+      <div class="avatar" style="width:65px;height:65px;font-size:24px" id="profileAvatar">S</div>
+      <div>
+        <h2 id="profileName">Sinh viên</h2>
+        <p class="sub">THÔNG TIN SINH VIÊN</p>
+      </div>
+    </div>
+
+    <div class="form-grid">
+      <div class="field">
+        <label>Họ và tên</label>
+        <input id="pName" placeholder="Nhập họ và tên">
+      </div>
+      <div class="field">
+        <label>Mã số sinh viên</label>
+        <input id="pCode" placeholder="Nhập mã sinh viên">
+      </div>
+      <div class="field">
+        <label>Trường đại học</label>
+        <input id="pSchool" placeholder="Trường đại học">
+      </div>
+      <div class="field">
+        <label>Ngành học</label>
+        <input id="pMajor" placeholder="Tên ngành học">
+      </div>
+      <div class="field">
+        <label>Lớp</label>
+        <input id="pClass" placeholder="Tên lớp">
+      </div>
+      <div class="field">
+        <label>Khóa học</label>
+        <input id="pCourse" placeholder="Ví dụ: K20">
+      </div>
+      <div class="field">
+        <label>Email</label>
+        <input id="pEmail" type="email" placeholder="Email sinh viên">
+      </div>
+      <div class="field">
+        <label>Số điện thoại</label>
+        <input id="pPhone" placeholder="Số điện thoại">
+      </div>
+    </div>
+    <button class="btn btn-primary" onclick="saveProfile()">Lưu hồ sơ</button>
+  </div>
+</section>
+
+<!-- SETTINGS -->
+<section class="page" id="settings">
+  <div class="page-heading">
+    <h1>Cài đặt dữ liệu</h1>
+  </div>
+
+  <div class="card">
+    <h3>📦 Sao lưu dữ liệu</h3>
+    <p class="sub" style="margin:10px 0 17px">
+      Xuất lịch trình, công việc, mục tiêu và hồ sơ ra một file JSON.
+    </p>
+    <button class="btn btn-primary" onclick="exportData()">Xuất dữ liệu</button>
+    <br><br>
+    <label>Khôi phục dữ liệu từ file JSON</label>
+    <input type="file" id="importFile" accept=".json">
+    <button class="btn btn-light" onclick="importData()">Nhập dữ liệu</button>
+  </div>
+
+  <div class="card">
+    <h3>⚠️ Xóa dữ liệu</h3>
+    <p class="sub" style="margin:10px 0 17px">
+      Xóa toàn bộ dữ liệu cá nhân đang lưu trên trình duyệt này.
+    </p>
+    <button class="btn btn-danger" onclick="clearAll()">Xóa toàn bộ dữ liệu</button>
+  </div>
+</section>
+
+<div class="footer">
+  EPU STUDENT PLANNER · PERSONAL MANAGEMENT SYSTEM
+</div>
+
+</main>
+</div>
+
+<!-- EVENT MODAL -->
+<div class="modal" id="eventModal">
+<div class="modal-box">
+  <div class="modal-head">
+    <h2 id="eventModalTitle">Thêm lịch trình</h2>
+    <button class="close" onclick="closeModal('eventModal')">×</button>
+  </div>
+  <form id="eventForm">
+    <input type="hidden" id="eId">
+    <div class="form-grid">
+      <div class="field">
+        <label>Tên hoạt động *</label>
+        <input id="eTitle" required placeholder="Ví dụ: Học Triết học">
+      </div>
+      <div class="field">
+        <label>Phân loại</label>
+        <select id="eType">
+          <option>Học tập</option>
+          <option>Thể dục</option>
+          <option>Sinh hoạt</option>
+          <option>Giải trí</option>
+          <option>Cá nhân</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Ngày *</label>
+        <input type="date" id="eDate" required>
+      </div>
+      <div class="field">
+        <label>Địa điểm</label>
+        <input id="ePlace" placeholder="Trường học, thư viện...">
+      </div>
+      <div class="field">
+        <label>Bắt đầu *</label>
+        <input type="time" id="eStart" required>
+      </div>
+      <div class="field">
+        <label>Kết thúc *</label>
+        <input type="time" id="eEnd" required>
+      </div>
+    </div>
+    <div class="field">
+      <label>Ghi chú</label>
+      <textarea id="eNote" rows="3" placeholder="Nội dung chi tiết..."></textarea>
+    </div>
+    <button class="btn btn-primary" type="submit">Lưu lịch trình</button>
+  </form>
+</div>
+</div>
+
+<!-- TASK MODAL -->
+<div class="modal" id="taskModal">
+<div class="modal-box">
+  <div class="modal-head">
+    <h2 id="taskModalTitle">Thêm công việc</h2>
+    <button class="close" onclick="closeModal('taskModal')">×</button>
+  </div>
+  <form id="taskForm">
+    <input type="hidden" id="tId">
+    <div class="field">
+      <label>Tên công việc *</label>
+      <input id="tTitle" required placeholder="Ví dụ: Ôn tập môn Triết học">
+    </div>
+    <div class="form-grid">
+      <div class="field">
+        <label>Hạn hoàn thành</label>
+        <input type="date" id="tDate">
+      </div>
+      <div class="field">
+        <label>Mức độ ưu tiên</label>
+        <select id="tPriority">
+          <option>Thông thường</option>
+          <option>Quan trọng</option>
+          <option>Khẩn cấp</option>
+        </select>
+      </div>
+    </div>
+    <div class="field">
+      <label>Ghi chú</label>
+      <textarea id="tNote" rows="3"></textarea>
+    </div>
+    <button class="btn btn-primary" type="submit">Lưu công việc</button>
+  </form>
+</div>
+</div>
+
+<!-- GOAL MODAL -->
+<div class="modal" id="goalModal">
+<div class="modal-box">
+  <div class="modal-head">
+    <h2>Thêm mục tiêu</h2>
+    <button class="close" onclick="closeModal('goalModal')">×</button>
+  </div>
+  <form id="goalForm">
+    <div class="field">
+      <label>Tên mục tiêu *</label>
+      <input id="gTitle" required placeholder="Ví dụ: Hoàn thành bài tập">
+    </div>
+    <div class="field">
+      <label>Thời hạn</label>
+      <input id="gDate" type="date">
+    </div>
+    <button class="btn btn-primary" type="submit">Tạo mục tiêu</button>
+  </form>
+</div>
+</div>
+
+<script>
+"use strict";
+
+// ======================
+// DATABASE
+// ======================
+
+const KEY = "epu_personal_planner_v2";
+
+function localDate(d = new Date()){
+  const y=d.getFullYear();
+  const m=String(d.getMonth()+1).padStart(2,"0");
+  const day=String(d.getDate()).padStart(2,"0");
+  return `${y}-${m}-${day}`;
+}
+
+function loadDB(){
+  try{
+    const raw=JSON.parse(localStorage.getItem(KEY)||"{}");
+    return {
+      events:Array.isArray(raw.events)?raw.events:[],
+      tasks:Array.isArray(raw.tasks)?raw.tasks:[],
+      goals:Array.isArray(raw.goals)?raw.goals:[],
+      profile:raw.profile||{}
+    };
+  }catch(e){
+    return {events:[],tasks:[],goals:[],profile:{}};
+  }
+}
+
+let db=loadDB();
+
+function saveDB(){
+  localStorage.setItem(KEY,JSON.stringify(db));
+  renderAll();
+}
+
+function uid(){
+  return Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+}
+
+function esc(s){
+  return String(s??"").replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",
+    '"':"&quot;","'":"&#39;"
+  })[c]);
+}
+
+function formatDate(d){
+  if(!d)return "Chưa đặt hạn";
+  const [y,m,day]=d.split("-");
+  return `${day}/${m}/${y}`;
+}
+
+// ======================
+// NAVIGATION
+// ======================
+
+function go(id){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+
+  document.querySelectorAll(".nav").forEach(n=>{
+    n.classList.toggle("active",n.dataset.page===id);
+  });
+
+  window.scrollTo({top:0,behavior:"smooth"});
+  renderAll();
+}
+
+document.querySelectorAll(".nav").forEach(n=>{
+  n.addEventListener("click",()=>go(n.dataset.page));
+});
+
+// ======================
+// CLOCK
+// ======================
+
+function updateClock(){
+  const now=new Date();
+  document.getElementById("clock").textContent=
+    now.toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"});
+  document.getElementById("todayText").textContent=
+    now.toLocaleDateString("vi-VN",{
+      weekday:"long",day:"numeric",month:"long",year:"numeric"
+    });
+}
+updateClock();
+setInterval(updateClock,1000);
+
+// ======================
+// PROFILE
+// ======================
+
+function saveProfile(){
+  const get=id=>document.getElementById(id).value.trim();
+
+  db.profile={
+    name:get("pName"),
+    code:get("pCode"),
+    school:get("pSchool"),
+    major:get("pMajor"),
+    className:get("pClass"),
+    course:get("pCourse"),
+    email:get("pEmail"),
+    phone:get("pPhone")
+  };
+
+  saveDB();
+  alert("Đã lưu hồ sơ sinh viên!");
+}
+
+function renderProfile(){
+  const p=db.profile;
+  const fields={
+    pName:"name",pCode:"code",pSchool:"school",
+    pMajor:"major",pClass:"className",
+    pCourse:"course",pEmail:"email",pPhone:"phone"
+  };
+
+  Object.entries(fields).forEach(([id,key])=>{
+    const el=document.getElementById(id);
+    if(el!==document.activeElement)el.value=p[key]||"";
+  });
+
+  const name=p.name||"Sinh viên";
+  document.getElementById("welcome").textContent=name;
+  document.getElementById("profileName").textContent=name;
+  document.getElementById("studentCode").textContent="MSSV: "+(p.code||"Chưa cập nhật");
+  document.getElementById("studentMajor").textContent="Ngành học: "+(p.major||"Chưa cập nhật");
+
+  const letter=(name[0]||"S").toUpperCase();
+  document.getElementById("avatar").textContent=letter;
+  document.getElementById("profileAvatar").textContent=letter;
+}
+
+// ======================
+// EVENTS
+// ======================
+
+function openEvent(id=null){
+  document.getElementById("eventForm").reset();
+  document.getElementById("eId").value="";
+  document.getElementById("eventModalTitle").textContent="Thêm lịch trình";
+  document.getElementById("eDate").value=localDate();
+
+  if(id){
+    const e=db.events.find(x=>x.id===id);
+    if(!e)return;
+    document.getElementById("eventModalTitle").textContent="Chỉnh sửa lịch trình";
+    document.getElementById("eId").value=e.id;
+    document.getElementById("eTitle").value=e.title;
+    document.getElementById("eType").value=e.type;
+    document.getElementById("eDate").value=e.date;
+    document.getElementById("ePlace").value=e.place||"";
+    document.getElementById("eStart").value=e.start;
+    document.getElementById("eEnd").value=e.end;
+    document.getElementById("eNote").value=e.note||"";
+  }
+  showModal("eventModal");
+}
+
+document.getElementById("eventForm").addEventListener("submit",e=>{
+  e.preventDefault();
+
+  const id=document.getElementById("eId").value;
+  const start=document.getElementById("eStart").value;
+  const end=document.getElementById("eEnd").value;
+  const date=document.getElementById("eDate").value;
+
+  if(start>=end){
+    alert("Giờ kết thúc phải sau giờ bắt đầu!");
+    return;
+  }
+
+  const sameDay=db.events.filter(x=>x.date===date&&x.id!==id);
+  const overlap=sameDay.some(x=>start<x.end&&end>x.start);
+
+  if(overlap&&!confirm("Lịch trình này bị trùng giờ với hoạt động khác. Bạn vẫn muốn lưu?"))return;
+
+  const item={
+    id:id||uid(),
+    title:document.getElementById("eTitle").value.trim(),
+    type:document.getElementById("eType").value,
+    date,
+    place:document.getElementById("ePlace").value.trim(),
+    start,end,
+    note:document.getElementById("eNote").value.trim()
+  };
+
+  if(id){
+    db.events=db.events.map(x=>x.id===id?item:x);
+  }else{
+    db.events.push(item);
+  }
+
+  closeModal("eventModal");
+  saveDB();
+});
+
+function deleteEvent(id){
+  if(!confirm("Bạn muốn xóa lịch trình này?"))return;
+  db.events=db.events.filter(x=>x.id!==id);
+  saveDB();
+}
+
+function renderEvents(){
+  const date=document.getElementById("eventFilter").value||localDate();
+  const search=document.getElementById("eventSearch").value.toLowerCase();
+
+  const list=db.events
+    .filter(x=>x.date===date&&x.title.toLowerCase().includes(search))
+    .sort((a,b)=>a.start.localeCompare(b.start));
+
+  document.getElementById("eventCount").textContent=list.length+" hoạt động";
+
+  document.getElementById("eventList").innerHTML=list.length?
+    list.map(e=>`
+      <div class="schedule-row">
+        <div class="schedule-time">${esc(e.start)} – ${esc(e.end)}</div>
+        <div class="schedule-content">
+          <h4>${esc(e.title)}</h4>
+          <p>${esc(e.type)} · ${esc(e.place||"Chưa có địa điểm")}</p>
+          ${e.note?`<p style="margin-top:6px">${esc(e.note)}</p>`:""}
+          <div class="actions" style="margin-top:10px">
+            <button class="btn btn-light btn-small" onclick="openEvent('${e.id}')">Sửa</button>
+            <button class="btn btn-danger btn-small" onclick="deleteEvent('${e.id}')">Xóa</button>
+          </div>
+        </div>
+      </div>
+    `).join(""):'<div class="empty">Không có lịch trình trong ngày này.</div>';
+}
+
+document.getElementById("eventFilter").value=localDate();
+document.getElementById("eventFilter").addEventListener("change",renderEvents);
+document.getElementById("eventSearch").addEventListener("input",renderEvents);
+
+// ======================
+// WEEKLY TIMETABLE
+// ======================
+
+let weekOffset=0;
+
+function changeWeek(n){
+  weekOffset+=n;
+  renderWeek();
+}
+
+function renderWeek(){
+  const base=new Date();
+  base.setDate(base.getDate()-((base.getDay()+6)%7)+weekOffset);
+
+  const days=["Thứ 2","Thứ 3","Thứ 4","Thứ 5","Thứ 6","Thứ 7","Chủ nhật"];
+
+  const dates=days.map((_,i)=>{
+    const d=new Date(base);
+    d.setDate(base.getDate()+i);
+    return localDate(d);
+  });
+
+  document.getElementById("weekLabel").textContent=
+    formatDate(dates[0])+" – "+formatDate(dates[6]);
+
+  document.getElementById("weekGrid").innerHTML=days.map((day,i)=>{
+    const events=db.events.filter(x=>x.date===dates[i])
+      .sort((a,b)=>a.start.localeCompare(b.start));
+
+    return `
+      <div class="day-column">
+        <div class="day-name">${day}<br>
+          <span class="sub">${dates[i].slice(8,10)}/${dates[i].slice(5,7)}</span>
+        </div>
+        ${events.map(e=>`
+          <div class="day-event">
+            <strong>${esc(e.title)}</strong>
+            <small>${esc(e.start)} - ${esc(e.end)}</small>
+            <br><small>${esc(e.place||e.type)}</small>
+            <button class="btn btn-light btn-small"
+              style="margin-top:7px"
+              onclick="openEvent('${e.id}')">Chi tiết</button>
+          </div>
+        `).join("")||'<p class="sub" style="text-align:center">Trống</p>'}
+      </div>`;
+  }).join("");
+}
+
+// ======================
+// TASKS
+// ======================
+
+function openTask(id=null){
+  document.getElementById("taskForm").reset();
+  document.getElementById("tId").value="";
+  document.getElementById("taskModalTitle").textContent="Thêm công việc";
+
+  if(id){
+    const t=db.tasks.find(x=>x.id===id);
+    if(!t)return;
+    document.getElementById("taskModalTitle").textContent="Chỉnh sửa công việc";
+    document.getElementById("tId").value=t.id;
+    document.getElementById("tTitle").value=t.title;
+    document.getElementById("tDate").value=t.date||"";
+    document.getElementById("tPriority").value=t.priority;
+    document.getElementById("tNote").value=t.note||"";
+  }
+  showModal("taskModal");
+}
+
+document.getElementById("taskForm").addEventListener("submit",e=>{
+  e.preventDefault();
+
+  const id=document.getElementById("tId").value;
+  const item={
+    id:id||uid(),
+    title:document.getElementById("tTitle").value.trim(),
+    date:document.getElementById("tDate").value,
+    priority:document.getElementById("tPriority").value,
+    note:document.getElementById("tNote").value.trim(),
+    done:id?(db.tasks.find(x=>x.id===id)?.done||false):false
+  };
+
+  if(id){
+    db.tasks=db.tasks.map(x=>x.id===id?item:x);
+  }else{
+    db.tasks.push(item);
+  }
+
+  closeModal("taskModal");
+  saveDB();
+});
+
+function toggleTask(id){
+  db.tasks=db.tasks.map(x=>x.id===id?{...x,done:!x.done}:x);
+  saveDB();
+}
+
+function deleteTask(id){
+  if(!confirm("Xóa công việc này?"))return;
+  db.tasks=db.tasks.filter(x=>x.id!==id);
+  saveDB();
+}
+
+function renderTasks(){
+  const search=document.getElementById("taskSearch").value.toLowerCase();
+  const filter=document.getElementById("taskFilter").value;
+
+  const list=db.tasks.filter(t=>{
+    const match=t.title.toLowerCase().includes(search);
+    const status=filter==="all"||
+      (filter==="done"&&t.done)||
+      (filter==="pending"&&!t.done);
+    return match&&status;
+  });
+
+  document.getElementById("taskCount").textContent=list.length+" công việc";
+
+  document.getElementById("taskList").innerHTML=list.length?
+    list.map(t=>`
+      <div class="task-row">
+        <input type="checkbox" ${t.done?"checked":""}
+          onchange="toggleTask('${t.id}')"
+          style="width:18px;flex-shrink:0">
+        <div class="task-content ${t.done?"task-done":""}">
+          <h4>${esc(t.title)}</h4>
+          <p>Hạn: ${formatDate(t.date)} · ${esc(t.note)}</p>
+        </div>
+        <span class="tag ${t.priority==="Khẩn cấp"?"red":t.priority==="Quan trọng"?"orange":""}">
+          ${esc(t.priority)}
+        </span>
+        <div class="actions">
+          <button class="btn btn-light btn-small" onclick="openTask('${t.id}')">Sửa</button>
+          <button class="btn btn-danger btn-small" onclick="deleteTask('${t.id}')">Xóa</button>
+        </div>
+      </div>
+    `).join(""):'<div class="empty">Không có công việc phù hợp.</div>';
+}
+
+document.getElementById("taskSearch").addEventListener("input",renderTasks);
+document.getElementById("taskFilter").addEventListener("change",renderTasks);
+
+// ======================
+// GOALS
+// ======================
+
+function openGoal(){
+  document.getElementById("goalForm").reset();
+  showModal("goalModal");
+}
+
+document.getElementById("goalForm").addEventListener("submit",e=>{
+  e.preventDefault();
+
+  db.goals.push({
+    id:uid(),
+    title:document.getElementById("gTitle").value.trim(),
+    date:document.getElementById("gDate").value,
+    done:false
+  });
+
+  closeModal("goalModal");
+  saveDB();
+});
+
+function toggleGoal(id){
+  db.goals=db.goals.map(x=>x.id===id?{...x,done:!x.done}:x);
+  saveDB();
+}
+
+function deleteGoal(id){
+  if(!confirm("Xóa mục tiêu này?"))return;
+  db.goals=db.goals.filter(x=>x.id!==id);
+  saveDB();
+}
+
+function renderGoals(){
+  document.getElementById("goalList").innerHTML=db.goals.length?
+    db.goals.map(g=>`
+      <div class="task-row">
+        <input type="checkbox" ${g.done?"checked":""}
+          onchange="toggleGoal('${g.id}')" style="width:18px">
+        <div class="task-content ${g.done?"task-done":""}">
+          <h4>${esc(g.title)}</h4>
+          <p>Thời hạn: ${formatDate(g.date)}</p>
+        </div>
+        <span class="tag ${g.done?"green":"orange"}">${g.done?"Đã đạt":"Đang thực hiện"}</span>
+        <button class="btn btn-danger btn-small" onclick="deleteGoal('${g.id}')">Xóa</button>
+      </div>
+    `).join(""):'<div class="empty">Bạn chưa thiết lập mục tiêu nào.</div>';
+}
+
+// ======================
+// DASHBOARD
+// ======================
+
+function renderDashboard(){
+  const today=localDate();
+  const events=db.events.filter(x=>x.date===today)
+    .sort((a,b)=>a.start.localeCompare(b.start));
+
+  const tasks=db.tasks;
+  const pending=tasks.filter(x=>!x.done);
+  const done=tasks.filter(x=>x.done);
+
+  const goals=db.goals;
+  const goalPercent=goals.length?
+    Math.round(goals.filter(x=>x.done).length/goals.length*100):0;
+
+  const totalToday=tasks.length;
+  const percent=totalToday?
+    Math.round(done.length/totalToday*100):0;
+
+  document.getElementById("sEvents").textContent=events.length;
+  document.getElementById("sTasks").textContent=pending.length;
+  document.getElementById("sDone").textContent=done.length;
+  document.getElementById("sGoals").textContent=goalPercent+"%";
+
+  document.getElementById("dailyProgress").style.width=percent+"%";
+  document.getElementById("progressText").textContent=
+    percent+"% công việc hoàn thành ("+done.length+"/"+totalToday+")";
+
+  document.getElementById("todayEvents").innerHTML=events.length?
+    events.map(e=>`
+      <div class="schedule-row">
+        <div class="schedule-time">${esc(e.start)} - ${esc(e.end)}</div>
+        <div class="schedule-content">
+          <h4>${esc(e.title)}</h4>
+          <p>${esc(e.type)} · ${esc(e.place)}</p>
+        </div>
+      </div>
+    `).join(""):'<div class="empty">Hôm nay chưa có lịch trình.</div>';
+
+  const priority=pending.slice().sort((a,b)=>{
+    const rank={"Khẩn cấp":0,"Quan trọng":1,"Thông thường":2};
+    return rank[a.priority]-rank[b.priority];
+  }).slice(0,5);
+
+  document.getElementById("priorityTasks").innerHTML=priority.length?
+    priority.map(t=>`
+      <div class="task-row">
+        <div class="task-content">
+          <h4>${esc(t.title)}</h4>
+          <p>Hạn: ${formatDate(t.date)}</p>
+        </div>
+        <span class="tag ${t.priority==="Khẩn cấp"?"red":""}">${esc(t.priority)}</span>
+      </div>
+    `).join(""):'<div class="empty">Bạn không còn công việc chưa hoàn thành.</div>';
+}
+
+// ======================
+// MODAL
+// ======================
+
+function showModal(id){
+  document.getElementById(id).classList.add("show");
+}
+
+function closeModal(id){
+  document.getElementById(id).classList.remove("show");
+}
+
+document.querySelectorAll(".modal").forEach(m=>{
+  m.addEventListener("click",e=>{
+    if(e.target===m)m.classList.remove("show");
+  });
+});
+
+// ======================
+// BACKUP / RESTORE
+// ======================
+
+function exportData(){
+  const blob=new Blob([JSON.stringify(db,null,2)],{
+    type:"application/json"
+  });
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;
+  a.download="EPU_Planner_Backup.json";
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function importData(){
+  const file=document.getElementById("importFile").files[0];
+  if(!file){
+    alert("Vui lòng chọn file JSON!");
+    return;
+  }
+
+  const reader=new FileReader();
+  reader.onload=()=>{
+    try{
+      const data=JSON.parse(reader.result);
+      if(!data||!Array.isArray(data.events)||
+        !Array.isArray(data.tasks)||!Array.isArray(data.goals)||
+        !data.profile||typeof data.profile!=="object"||
+        Array.isArray(data.profile)){
+        throw new Error("Sai định dạng");
+      }
+
+      if(!confirm("Khôi phục dữ liệu sẽ thay thế dữ liệu hiện tại. Tiếp tục?"))return;
+
+      db={
+        events:data.events,
+        tasks:data.tasks,
+        goals:data.goals,
+        profile:data.profile
+      };
+      saveDB();
+      alert("Khôi phục dữ liệu thành công!");
+    }catch(e){
+      alert("File không hợp lệ hoặc bị lỗi!");
+    }
+  };
+  reader.readAsText(file);
+}
+
+function clearAll(){
+  if(!confirm("Bạn chắc chắn muốn xóa toàn bộ dữ liệu?"))return;
+  if(!confirm("Thao tác này không thể hoàn tác. Tiếp tục?"))return;
+
+  db={events:[],tasks:[],goals:[],profile:{}};
+  saveDB();
+  alert("Đã xóa dữ liệu.");
+}
+
+// ======================
+// RENDER
+// ======================
+
+function renderAll(){
+  renderProfile();
+  renderDashboard();
+  renderEvents();
+  renderTasks();
+  renderGoals();
+  renderWeek();
+}
+
+renderAll();
+</script>
+
+</body>
+</html>
