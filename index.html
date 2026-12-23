@@ -1,0 +1,712 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Personal Planner - Student</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f3f5fa;
+    color: #263247;
+}
+
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 250px;
+    background: #17243a;
+    color: white;
+    padding: 28px 20px;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    margin-bottom: 35px;
+    color: #8bb8ff;
+}
+
+.sidebar h4 {
+    margin: 25px 0 12px;
+    color: #91a1ba;
+    font-size: 12px;
+}
+
+.sidebar a {
+    display: block;
+    padding: 13px;
+    margin: 5px 0;
+    color: #d5dfef;
+    text-decoration: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #304768;
+    color: white;
+}
+
+/* MAIN */
+.main {
+    flex: 1;
+    padding: 30px;
+    min-width: 0;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+.header h1 {
+    font-size: 27px;
+}
+
+.date {
+    color: #77849a;
+    margin-top: 7px;
+}
+
+.card {
+    background: white;
+    padding: 22px;
+    border-radius: 15px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.04);
+    margin-bottom: 20px;
+}
+
+.student-info {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.info-item span {
+    color: #8490a5;
+    font-size: 13px;
+}
+
+.info-item h3 {
+    margin-top: 9px;
+    font-size: 15px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin: 20px 0;
+}
+
+.stat h2 {
+    font-size: 28px;
+    color: #376ce5;
+    margin-top: 12px;
+}
+
+.stat p {
+    color: #7e899b;
+    font-size: 14px;
+}
+
+/* SCHEDULE */
+.section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+button {
+    border: none;
+    background: #376ce5;
+    color: white;
+    padding: 11px 17px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+.schedule-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 16px 10px;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.time {
+    width: 105px;
+    color: #376ce5;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.task {
+    flex: 1;
+}
+
+.task h4 {
+    margin-bottom: 5px;
+}
+
+.task p {
+    color: #8b96a8;
+    font-size: 13px;
+}
+
+.tag {
+    padding: 6px 10px;
+    border-radius: 20px;
+    background: #e9f0ff;
+    color: #376ce5;
+    font-size: 12px;
+}
+
+.done {
+    text-decoration: line-through;
+    opacity: 0.5;
+}
+
+/* FORM */
+input, select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dce2ed;
+    border-radius: 8px;
+    margin: 7px 0 15px;
+    outline: none;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+label {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.progress {
+    height: 10px;
+    background: #e9edf5;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 15px;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: #376ce5;
+    transition: .3s;
+}
+
+.footer {
+    text-align: center;
+    color: #9aa4b4;
+    padding: 25px;
+    font-size: 13px;
+}
+
+@media(max-width:900px) {
+    .sidebar {
+        width: 190px;
+    }
+    .student-info {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media(max-width:600px) {
+    .container {
+        flex-direction: column;
+    }
+    .sidebar {
+        width: 100%;
+    }
+    .sidebar a {
+        display: inline-block;
+    }
+    .main {
+        padding: 15px;
+    }
+    .stats {
+        grid-template-columns: 1fr;
+    }
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+    .time {
+        width: 80px;
+    }
+}
+
+/* NAVIGATION */
+.page {
+    display: none;
+}
+.page.active {
+    display: block;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+    <div class="logo">✦ MY PLANNER</div>
+
+    <h4>QUẢN LÝ CÁ NHÂN</h4>
+    <a class="active" onclick="showPage('home',this)">🏠 Tổng quan</a>
+    <a onclick="showPage('schedule',this)">📅 Thời gian biểu</a>
+    <a onclick="showPage('student',this)">🎓 Hồ sơ sinh viên</a>
+    <a onclick="showPage('goals',this)">🎯 Mục tiêu</a>
+
+    <h4>HỆ THỐNG</h4>
+    <a onclick="resetData()">↻ Làm mới dữ liệu</a>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+
+<!-- HOME -->
+<section id="home" class="page active">
+
+    <div class="header">
+        <div>
+            <h1>Xin chào, sinh viên! 👋</h1>
+            <p class="date" id="today"></p>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>🎓 Thông tin sinh viên</h3>
+        <br>
+        <div class="student-info">
+            <div class="info-item">
+                <span>Họ và tên</span>
+                <h3 id="homeName">Chưa cập nhật</h3>
+            </div>
+            <div class="info-item">
+                <span>Mã sinh viên</span>
+                <h3 id="homeID">Chưa cập nhật</h3>
+            </div>
+            <div class="info-item">
+                <span>Ngành học</span>
+                <h3 id="homeMajor">Chưa cập nhật</h3>
+            </div>
+            <div class="info-item">
+                <span>Trường đại học</span>
+                <h3 id="homeSchool">Chưa cập nhật</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="stats">
+        <div class="card stat">
+            <p>Tổng công việc</p>
+            <h2 id="total">0</h2>
+        </div>
+        <div class="card stat">
+            <p>Đã hoàn thành</p>
+            <h2 id="completed">0</h2>
+        </div>
+        <div class="card stat">
+            <p>Tiến độ hôm nay</p>
+            <h2 id="percent">0%</h2>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="section-title">
+            <h3>📌 Lịch trình hôm nay</h3>
+            <button onclick="showPage('schedule')">Xem tất cả</button>
+        </div>
+
+        <div id="homeSchedule"></div>
+
+        <div class="progress">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+    </div>
+
+</section>
+
+<!-- SCHEDULE -->
+<section id="schedule" class="page">
+
+    <div class="header">
+        <div>
+            <h1>📅 Thời gian biểu</h1>
+            <p class="date">Quản lý lịch trình hằng ngày của bạn</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>➕ Thêm hoạt động mới</h3>
+        <br>
+
+        <div class="form-grid">
+            <div>
+                <label>Thời gian bắt đầu</label>
+                <input type="time" id="start">
+            </div>
+            <div>
+                <label>Thời gian kết thúc</label>
+                <input type="time" id="end">
+            </div>
+            <div>
+                <label>Tên hoạt động</label>
+                <input id="activity" placeholder="Ví dụ: Học Triết học">
+            </div>
+            <div>
+                <label>Địa điểm / Ghi chú</label>
+                <input id="location" placeholder="Ví dụ: Trường đại học">
+            </div>
+        </div>
+
+        <label>Phân loại</label>
+        <select id="category">
+            <option>Học tập</option>
+            <option>Giải trí</option>
+            <option>Tập luyện</option>
+            <option>Sinh hoạt</option>
+            <option>Cá nhân</option>
+        </select>
+
+        <button onclick="addTask()">+ Thêm vào lịch trình</button>
+    </div>
+
+    <div class="card">
+        <div class="section-title">
+            <h3>Danh sách hoạt động</h3>
+            <input type="date" id="scheduleDate" style="width:auto;margin:0" onchange="render()">
+        </div>
+
+        <div id="scheduleList"></div>
+    </div>
+
+</section>
+
+<!-- STUDENT -->
+<section id="student" class="page">
+
+    <div class="header">
+        <h1>🎓 Hồ sơ sinh viên</h1>
+    </div>
+
+    <div class="card">
+        <h3>Thông tin cá nhân</h3>
+        <br>
+
+        <label>Họ và tên sinh viên</label>
+        <input id="name" placeholder="Nhập họ và tên">
+
+        <label>Mã số sinh viên</label>
+        <input id="studentID" placeholder="Nhập mã sinh viên">
+
+        <label>Trường đại học</label>
+        <input id="school" placeholder="Tên trường đại học">
+
+        <label>Ngành học</label>
+        <input id="major" placeholder="Tên ngành học">
+
+        <label>Lớp / Khóa</label>
+        <input id="className" placeholder="Ví dụ: D20...">
+
+        <button onclick="saveStudent()">Lưu thông tin</button>
+    </div>
+
+</section>
+
+<!-- GOALS -->
+<section id="goals" class="page">
+
+    <div class="header">
+        <h1>🎯 Mục tiêu cá nhân</h1>
+    </div>
+
+    <div class="card">
+        <h3>Những mục tiêu cần thực hiện</h3>
+        <br>
+        <input id="goalInput" placeholder="Nhập mục tiêu mới...">
+        <button onclick="addGoal()">+ Thêm mục tiêu</button>
+        <br><br>
+        <div id="goalList"></div>
+    </div>
+
+</section>
+
+<div class="footer">
+    PERSONAL PLANNER © 2026 | Designed for Students
+</div>
+
+</main>
+</div>
+
+<script>
+
+// DATA
+let tasks = JSON.parse(localStorage.getItem('tasks') || '[]');
+let goals = JSON.parse(localStorage.getItem('goals') || '[]');
+let student = JSON.parse(localStorage.getItem('student') || '{}');
+
+const today = new Date().toISOString().slice(0,10);
+document.getElementById('today').innerText =
+    new Date().toLocaleDateString('vi-VN',{
+        weekday:'long',
+        year:'numeric',
+        month:'long',
+        day:'numeric'
+    });
+
+document.getElementById('scheduleDate').value = today;
+
+// NAVIGATION
+function showPage(id, element) {
+    document.querySelectorAll('.page').forEach(p =>
+        p.classList.remove('active')
+    );
+
+    document.getElementById(id).classList.add('active');
+
+    document.querySelectorAll('.sidebar a').forEach(a =>
+        a.classList.remove('active')
+    );
+
+    if(element) element.classList.add('active');
+}
+
+// SAVE
+function save() {
+    localStorage.setItem('tasks', JSON.stringify(tasks));
+    localStorage.setItem('goals', JSON.stringify(goals));
+}
+
+// ADD TASK
+function addTask() {
+    const start = document.getElementById('start').value;
+    const end = document.getElementById('end').value;
+    const activity = document.getElementById('activity').value.trim();
+    const location = document.getElementById('location').value;
+    const category = document.getElementById('category').value;
+
+    if(!start || !end || !activity) {
+        alert('Vui lòng nhập đầy đủ thời gian và hoạt động!');
+        return;
+    }
+
+    if(start >= end) {
+        alert('Thời gian kết thúc phải sau thời gian bắt đầu!');
+        return;
+    }
+
+    tasks.push({
+        id: Date.now(),
+        date: document.getElementById('scheduleDate').value,
+        start, end, activity, location, category,
+        done:false
+    });
+
+    save();
+    render();
+
+    document.getElementById('activity').value = '';
+    document.getElementById('location').value = '';
+}
+
+// RENDER TASK
+function render() {
+    const date = document.getElementById('scheduleDate').value || today;
+
+    const list = tasks
+        .filter(t => t.date === date)
+        .sort((a,b) => a.start.localeCompare(b.start));
+
+    document.getElementById('scheduleList').innerHTML =
+        list.length ? list.map(t => `
+        <div class="schedule-item">
+            <div class="time">${t.start}<br>${t.end}</div>
+            <div class="task ${t.done?'done':''}">
+                <h4>${escapeHTML(t.activity)}</h4>
+                <p>${escapeHTML(t.location)} · ${escapeHTML(t.category)}</p>
+            </div>
+            <input type="checkbox"
+                ${t.done?'checked':''}
+                onchange="toggleTask(${t.id})"
+                style="width:20px;margin:0">
+            <button onclick="deleteTask(${t.id})"
+                style="background:#e85d68">Xóa</button>
+        </div>
+        `).join('') : '<p>Chưa có hoạt động nào trong ngày này.</p>';
+
+    const todayTasks = tasks.filter(t => t.date === today);
+    const completed = todayTasks.filter(t => t.done).length;
+    const total = todayTasks.length;
+    const percent = total ? Math.round(completed/total*100) : 0;
+
+    document.getElementById('total').innerText = total;
+    document.getElementById('completed').innerText = completed;
+    document.getElementById('percent').innerText = percent + '%';
+    document.getElementById('progressBar').style.width = percent + '%';
+
+    document.getElementById('homeSchedule').innerHTML =
+        todayTasks.sort((a,b)=>a.start.localeCompare(b.start))
+        .map(t=>`
+        <div class="schedule-item">
+            <div class="time">${t.start}</div>
+            <div class="task ${t.done?'done':''}">
+                <h4>${escapeHTML(t.activity)}</h4>
+                <p>${escapeHTML(t.category)}</p>
+            </div>
+            <span class="tag">${t.done?'Hoàn thành':'Chưa xong'}</span>
+        </div>
+        `).join('') || '<p>Hôm nay chưa có lịch trình.</p>';
+}
+
+// SAFETY FOR TEXT
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, c => ({
+        '&':'&amp;',
+        '<':'&lt;',
+        '>':'&gt;',
+        '"':'&quot;',
+        "'":'&#39;'
+    }[c]));
+}
+
+// TOGGLE
+function toggleTask(id) {
+    tasks = tasks.map(t =>
+        t.id === id ? {...t, done:!t.done} : t
+    );
+    save();
+    render();
+}
+
+// DELETE
+function deleteTask(id) {
+    if(confirm('Bạn có chắc muốn xóa hoạt động này?')) {
+        tasks = tasks.filter(t => t.id !== id);
+        save();
+        render();
+    }
+}
+
+// STUDENT
+function saveStudent() {
+    student = {
+        name:document.getElementById('name').value,
+        id:document.getElementById('studentID').value,
+        school:document.getElementById('school').value,
+        major:document.getElementById('major').value,
+        className:document.getElementById('className').value
+    };
+
+    localStorage.setItem('student',JSON.stringify(student));
+    loadStudent();
+    alert('Đã lưu thông tin sinh viên!');
+}
+
+function loadStudent() {
+    document.getElementById('name').value = student.name || '';
+    document.getElementById('studentID').value = student.id || '';
+    document.getElementById('school').value = student.school || '';
+    document.getElementById('major').value = student.major || '';
+    document.getElementById('className').value = student.className || '';
+
+    document.getElementById('homeName').innerText = student.name || 'Chưa cập nhật';
+    document.getElementById('homeID').innerText = student.id || 'Chưa cập nhật';
+    document.getElementById('homeSchool').innerText = student.school || 'Chưa cập nhật';
+    document.getElementById('homeMajor').innerText = student.major || 'Chưa cập nhật';
+}
+
+// GOALS
+function addGoal() {
+    const value = document.getElementById('goalInput').value.trim();
+    if(!value) return;
+
+    goals.push({id:Date.now(),name:value,done:false});
+    document.getElementById('goalInput').value = '';
+    save();
+    renderGoals();
+}
+
+function renderGoals() {
+    document.getElementById('goalList').innerHTML =
+        goals.map(g=>`
+        <div class="schedule-item">
+            <input type="checkbox" ${g.done?'checked':''}
+                onchange="toggleGoal(${g.id})"
+                style="width:20px;margin:0">
+            <div class="task ${g.done?'done':''}">
+                <h4>${escapeHTML(g.name)}</h4>
+            </div>
+            <button style="background:#e85d68"
+                onclick="deleteGoal(${g.id})">Xóa</button>
+        </div>
+        `).join('') || '<p>Chưa có mục tiêu nào.</p>';
+}
+
+function toggleGoal(id) {
+    goals = goals.map(g =>
+        g.id===id ? {...g,done:!g.done} : g
+    );
+    save();
+    renderGoals();
+}
+
+function deleteGoal(id) {
+    goals = goals.filter(g=>g.id!==id);
+    save();
+    renderGoals();
+}
+
+// RESET
+function resetData() {
+    if(confirm('Bạn muốn xóa toàn bộ dữ liệu lịch trình và mục tiêu?')) {
+        tasks=[];
+        goals=[];
+        save();
+        render();
+        renderGoals();
+    }
+}
+
+// INITIALIZE
+loadStudent();
+render();
+renderGoals();
+
+</script>
+</body>
+</html>
